@@ -41,4 +41,19 @@ target_link_libraries(ebpfault PRIVATE
 
 if(EBPFAULT_ENABLE_INSTALL)
   install(TARGETS ebpfault DESTINATION "bin")
+
+  set(license_dir "share/licenses/ebpfault")
+  set(ebpf_common "libraries/ebpf-common/src")
+  install(FILES LICENSE DESTINATION "${license_dir}")
+  install(FILES libraries/CLI11/src/LICENSE DESTINATION "${license_dir}/CLI11")
+  install(FILES libraries/rapidjson/src/license.txt DESTINATION "${license_dir}/rapidjson")
+  install(FILES "${ebpf_common}/LICENSE" DESTINATION "${license_dir}/ebpf-common")
+  install(FILES "${ebpf_common}/libraries/btfparse/src/LICENSE" DESTINATION "${license_dir}/btfparse")
+  install(
+    FILES
+      "${ebpf_common}/libraries/libbpf/src/LICENSE"
+      "${ebpf_common}/libraries/libbpf/src/LICENSE.BSD-2-Clause"
+      "${ebpf_common}/libraries/libbpf/src/LICENSE.LGPL-2.1"
+    DESTINATION "${license_dir}/libbpf"
+  )
 endif()

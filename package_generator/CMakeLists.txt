@@ -61,6 +61,11 @@ function(ebpfaultPackageGenerator)
                 GROUP_READ GROUP_WRITE GROUP_EXECUTE
                 WORLD_READ             WORLD_EXECUTE
   )
+
+  install(
+    DIRECTORY "${EBPFAULT_INSTALL_PATH}/usr/local/share/licenses/ebpfault"
+    DESTINATION "share/licenses"
+  )
 endfunction()
 
 set(CPACK_GENERATOR "TGZ")
